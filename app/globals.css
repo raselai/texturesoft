@@ -1,26 +1,226 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ===== DESIGN SYSTEM THEME ===== */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Background Colors */
+  --color-bone: #F9F9F7;
+  --color-bone-warm: #F5F5F0;
+  --color-dark: #111111;
+
+  /* Aurora Gradient Colors */
+  --color-mint: #00FFA3;
+  --color-mint-bright: #4FFFB0;
+  --color-lavender: #C4C4FF;
+  --color-cyan: #6DD5FA;
+
+  /* Text Colors */
+  --color-charcoal: #111111;
+  --color-charcoal-secondary: #4A4A4A;
+  --color-charcoal-muted: #717171;
+
+  /* Card Colors */
+  --color-card-yellow: #FDE68A;
+  --color-card-purple: #E9D5FF;
+  --color-card-dark: #1A1A1A;
+
+  /* Font Family */
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+
+  /* Custom Font Sizes */
+  --font-size-display: clamp(3rem, 8vw, 8rem);
+  --font-size-heading: clamp(2rem, 5vw, 4rem);
+  --font-size-subheading: clamp(1.25rem, 2vw, 1.75rem);
+
+  /* Animation Easings */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ===== CSS VARIABLES ===== */
+:root {
+  /* Colors */
+  --bg-primary: #F9F9F7;
+  --bg-secondary: #F5F5F0;
+  --bg-dark: #111111;
+  --text-primary: #111111;
+  --text-secondary: #4A4A4A;
+  --text-muted: #717171;
+  --accent-mint: #00FFA3;
+  --accent-lavender: #C4C4FF;
+  --accent-cyan: #6DD5FA;
+  --highlight-green: #4FFFB0;
+
+  /* Animation Easings */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* ===== BASE STYLES ===== */
+html {
+  background-color: var(--bg-primary);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== LENIS SMOOTH SCROLL ===== */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ===== SELECTION ===== */
+::selection {
+  background-color: var(--accent-mint);
+  color: var(--text-primary);
+}
+
+/* ===== FONT LOADING ===== */
+html.loading * {
+  animation-play-state: paused !important;
+}
+
+html.ready .hero-heading {
+  animation-play-state: running;
+}
+
+/* ===== TYPOGRAPHY UTILITIES ===== */
+.text-display {
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.text-heading {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.text-subheading {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.text-body {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.nav-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ===== GPU ACCELERATION ===== */
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.will-change-transform {
+  will-change: transform;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ===== PRELOADER ANIMATIONS ===== */
+
+/* Clockwise rotation starting from 0° */
+@keyframes spin-clockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Counter-clockwise rotation starting from 180° offset */
+@keyframes spin-counter-offset {
+  from {
+    transform: rotate(180deg);
+  }
+  to {
+    transform: rotate(-180deg);
+  }
+}
+
+.animate-spin-clockwise {
+  animation: spin-clockwise 0.8s linear infinite;
+}
+
+.animate-spin-counter-offset {
+  animation: spin-counter-offset 0.8s linear infinite;
+}
+
+/* ===== HERO MESH GRADIENT ===== */
+@keyframes hero-mesh-shift {
+  0% {
+    background-position: 0% 50%, 50% 40%, 80% 60%, 20% 70%;
+  }
+  50% {
+    background-position: 100% 50%, 20% 60%, 60% 40%, 40% 30%;
+  }
+  100% {
+    background-position: 0% 50%, 50% 40%, 80% 60%, 20% 70%;
+  }
+}
+
+.hero-mesh {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(0, 255, 163, 0.25), transparent 45%),
+    radial-gradient(circle at 80% 20%, rgba(196, 196, 255, 0.35), transparent 40%),
+    radial-gradient(circle at 70% 80%, rgba(109, 213, 250, 0.3), transparent 45%),
+    radial-gradient(circle at 30% 70%, rgba(253, 230, 138, 0.25), transparent 40%);
+  background-size: 200% 200%;
+  animation: hero-mesh-shift 18s ease-in-out infinite;
 }
