@@ -99,7 +99,11 @@ interface FeatureCardProps {
     title: string
     description: string
     logo: string
-    position: Record<string, string>
+    position: {
+      top: string
+      left?: string
+      right?: string
+    }
     rotate: number
     parallaxSpeed: number
     variant: FeatureVariant
