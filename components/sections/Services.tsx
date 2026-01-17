@@ -14,7 +14,7 @@ const services = [
     description:
       'Custom websites and web applications built with modern frameworks. Blazing fast, SEO-optimized, and conversion-focused.',
     color: 'bg-mint/20',
-    image: '/images/services/WepDevelopment.jpg',
+    image: '/images/Services/WepDevelopment.jpg',
     icon: (
       <svg
         className="w-12 h-12"
@@ -34,7 +34,7 @@ const services = [
     description:
       'Native and cross-platform mobile applications that deliver seamless experiences across iOS and Android.',
     color: 'bg-lavender/30',
-    image: '/images/services/AppDevelopment.jpg',
+    image: '/images/Services/AppDevelopment.jpg',
     icon: (
       <svg
         className="w-12 h-12"
@@ -53,7 +53,7 @@ const services = [
     description:
       'Intelligent automation and machine learning integration. From chatbots to predictive analytics.',
     color: 'bg-cyan/20',
-    image: '/images/services/AISolutions.jpg',
+    image: '/images/Services/AISolutions.jpg',
     icon: (
       <svg
         className="w-12 h-12"
@@ -75,7 +75,7 @@ const services = [
     description:
       'Engaging digital content that tells your brand story. Video, graphics, copy, and social media that captivates.',
     color: 'bg-card-yellow/40',
-    image: '/images/services/ContentCreation.jpg',
+    image: '/images/Services/ContentCreation.jpg',
     icon: (
       <svg
         className="w-12 h-12"
@@ -94,7 +94,7 @@ const services = [
     description:
       'Data-driven strategies to grow your online presence. SEO, PPC, email marketing, and conversion optimization.',
     color: 'bg-card-purple/40',
-    image: '/images/services/DigitalMarketing.jpg',
+    image: '/images/Services/DigitalMarketing.jpg',
     icon: (
       <svg
         className="w-12 h-12"
